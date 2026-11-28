@@ -1,0 +1,21 @@
+[Unit]
+Description=ML Adaptive SuperTrend bot (Delta Exchange)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=mlast
+WorkingDirectory=/opt/ml-ast-bot/data
+Environment=STATE_FILE=/opt/ml-ast-bot/data/state.json
+Environment=TRADES_FILE=/opt/ml-ast-bot/data/trades.csv
+ExecStart=/opt/ml-ast-bot/venv/bin/python /opt/ml-ast-bot/src/bot/run_bot.py --env /opt/ml-ast-bot/.env
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/ml-ast-bot/data
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
